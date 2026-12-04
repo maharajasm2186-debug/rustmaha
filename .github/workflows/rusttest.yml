@@ -1,0 +1,16 @@
+name: Test Rust Compiler
+
+on: [workflow_dispatch] # Allows you to run this manually with a button click
+
+jobs:
+  run-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Rust Version
+        run: rustc --version
+
+      - name: Create and Run a Test File
+        run: |
+          echo 'fn main() { println!("Rustc is working on GitHub!"); }' > test.rs
+          rustc test.rs
+          ./test
